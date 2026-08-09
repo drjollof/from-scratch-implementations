@@ -21,7 +21,7 @@ def load_cdc_diabetes_data(save_dir='data'):
     
     df = pd.concat([X, y], axis=1)
     
-    # Balance classes to a 50-50 split by undersampling the majority class (70,692 total rows).
+    # Balance classes to a 50-50 split by undersampling the majority class.
     df_pos = df[df['Diabetes_binary'] == 1]
     df_neg = df[df['Diabetes_binary'] == 0].sample(n=len(df_pos), random_state=42)
     df_balanced = pd.concat([df_pos, df_neg]).sample(frac=1, random_state=42).reset_index(drop=True)
